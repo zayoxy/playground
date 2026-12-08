@@ -1,0 +1,2 @@
+# Copy to terraform.tfvars and replace with: openssl rand -base64 32
+dns_update_key_secret = "REPLACE_WITH_BASE64_SECRET"
