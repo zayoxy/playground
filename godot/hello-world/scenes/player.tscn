@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dle4wwl1y6r8o"]
+
+[ext_resource type="Script" uid="uid://bguq43rxddmos" path="res://scripts/player.gd" id="1_4flbx"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sh265"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_4flbx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh265"]
+albedo_color = Color(0.45857847, 0.12522647, 0.9999997, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=849234521 node_paths=PackedStringArray("collisionShape", "respawnTimer")]
+script = ExtResource("1_4flbx")
+collisionShape = NodePath("CollisionShape3D")
+respawnTimer = NodePath("RespawnTimer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=883697520]
+shape = SubResource("SphereShape3D_sh265")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1698550434]
+mesh = SubResource("SphereMesh_4flbx")
+surface_material_override/0 = SubResource("StandardMaterial3D_sh265")
+
+[node name="RespawnTimer" type="Timer" parent="." unique_id=1411961617]
+wait_time = 2.5
+one_shot = true
+
+[connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]

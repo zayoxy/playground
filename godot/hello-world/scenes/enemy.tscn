@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://l3mxna2pouke"]
+
+[ext_resource type="Script" uid="uid://cdgex82cmp5yt" path="res://scripts/enemy.gd" id="1_7p1mj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8tegq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7p1mj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8tegq"]
+albedo_color = Color(0.65, 0.08449999, 0.09392485, 1)
+
+[node name="Enemy" type="Area3D" unique_id=132073144]
+script = ExtResource("1_7p1mj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=951081517]
+shape = SubResource("BoxShape3D_8tegq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=922282156]
+mesh = SubResource("BoxMesh_7p1mj")
+surface_material_override/0 = SubResource("StandardMaterial3D_8tegq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
